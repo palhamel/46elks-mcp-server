@@ -30,20 +30,19 @@ export const config: Config = {
 };
 
 export const validateConfig = (): void => {
-  const requiredFields: Array<
-    keyof Pick<Config, 'elksUsername' | 'elksPassword' | 'elksPhoneNumber'>
-  > = ['elksUsername', 'elksPassword', 'elksPhoneNumber'];
+  const requiredEnvVars = {
+    ELKS_API_USERNAME: config.elksUsername,
+    ELKS_API_PASSWORD: config.elksPassword,
+    ELKS_PHONE_NUMBER: config.elksPhoneNumber,
+  };
 
-  const missingFields = requiredFields.filter(field => !config[field]);
+  const missingEnvVars = Object.entries(requiredEnvVars)
+    .filter(([, value]) => !value)
+    .map(([name]) => name);
 
-  if (missingFields.length > 0) {
-    const envVarNames = missingFields.map(field => {
-      // Convert camelCase to UPPER_SNAKE_CASE
-      return field.replace(/([A-Z])/g, '_$1').toUpperCase();
-    });
-
+  if (missingEnvVars.length > 0) {
     throw new Error(
-      `Missing required environment variables: ${envVarNames.join(', ')}\n` +
+      `Missing required environment variables: ${missingEnvVars.join(', ')}\n` +
         'Please check your MCP client configuration (Claude Desktop config.json or VS Code mcp.json).'
     );
   }
