@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2027-01-01
+
 ### Fixed
 - The missing-configuration error now names the variables the server reads (`ELKS_API_USERNAME`,
   `ELKS_API_PASSWORD`) instead of `ELKS_USERNAME` and `ELKS_PASSWORD`
