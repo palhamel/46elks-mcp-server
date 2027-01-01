@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The missing-configuration error now names the variables the server reads (`ELKS_API_USERNAME`,
+  `ELKS_API_PASSWORD`) instead of `ELKS_USERNAME` and `ELKS_PASSWORD`
+
+### Security
+- Updated dependencies to resolve 13 `npm audit` advisories, including critical ones in `vite` and
+  `cross-spawn` (development and transitive dependencies)
+
 ## [0.4.0] - 2026-11-01
 
 ### Security
